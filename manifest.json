@@ -1,11 +1,10 @@
 {
-  "name": "ShiftFuel 14:00 \u2014 Sousse Bulk & 4-Day Lift",
-  "short_name": "ShiftFuel 14",
-  "description": "Offline-ready PWA for the 14:00-23:00 shift profile (62 kg, 179 cm, Sousse): whole-foods bulk meal tracker, 4-day morning workout planner, 23:15 med anchor, and 300 TND whey-priority budget.",
+  "name": "ShiftFuel Food Search & Bulk",
+  "short_name": "FoodSearch",
+  "description": "Dual-shift bulk tracker (14:00-23:00 whole-foods & 15:00-00:00 high-carb) with live OpenFoodFacts API food search and detailed macro inspector.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#0c1017",
   "theme_color": "#0284c7",
   "icons": [
