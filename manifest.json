@@ -1,7 +1,7 @@
 {
   "name": "ShiftFuel Food Search & Bulk",
   "short_name": "FoodSearch",
-  "description": "Dual-shift bulk tracker (14:00-23:00 whole-foods & 15:00-00:00 high-carb) with live OpenFoodFacts API food search and detailed macro inspector.",
+  "description": "Dual-shift bulk tracker with live OpenFoodFacts + USDA API food search.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
