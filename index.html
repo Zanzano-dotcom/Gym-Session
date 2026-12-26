@@ -3,367 +3,305 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0284c7" />
-  <title>ShiftFuel — API Food Search &amp; Dual-Shift Bulk</title>
-  <link rel="manifest" href="./manifest.json" />
+  <title>ShiftFuel — Bulk & Food Search</title>
   <style>
     :root {
-      --bg:#0c1017; --panel:#141b24; --panel-2:#1c2532; --text:#eaf0f6;
-      --muted:#98a6b8; --accent:#38bdf8; --accent-2:#22c55e; --warn:#f59e0b; --err:#ef4444; --border:#2a3648;
+      --bg: #090d12;
+      --surface: #111822;
+      --surface-2: #182230;
+      --line: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
     }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:16px; line-height:1.45; }
-    .wrap { max-width:1180px; margin:0 auto; }
-    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
-    h1 { margin:0; font-size:1.45rem; }
-    .sub { color:var(--muted); margin:2px 0 0; font-size:0.88rem; }
-    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    input, select, button, textarea {
-      background:var(--panel-2); color:var(--text); border:1px solid var(--border);
-      border-radius:8px; padding:9px 12px; font-size:0.9rem;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-    button { cursor:pointer; }
-    button:hover, input:focus, select:focus { border-color:var(--accent); outline:none; }
-    button.active { background:#0284c7; border-color:#0284c7; color:#fff; font-weight:600; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:14px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
-    .lbl { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
-    .val { font-size:1.3rem; font-weight:700; margin-top:2px; }
-    .bar-bg { height:8px; background:var(--panel-2); border-radius:999px; overflow:hidden; margin-top:8px; }
-    .bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width 0.2s; }
-    .search-bar { display:flex; gap:8px; flex-wrap:wrap; }
-    .search-bar input { flex:1 1 280px; }
-    .result-item, .selected-item {
-      background:var(--panel-2); border:1px solid var(--border); border-radius:10px;
-      padding:11px 12px; margin-bottom:8px;
+    .app { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px;
     }
-    .result-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
-    .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:0.74rem; background:#102233; color:var(--accent); border:1px solid var(--border); margin-right:6px; }
-    .badge.warn { color:var(--warn); background:#2b210e; }
-    .muted { color:var(--muted); font-size:0.84rem; }
-    .err { color:var(--err); font-size:0.84rem; }
-    .macros { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; font-size:0.82rem; }
-    .macros div { background:var(--panel); border-radius:6px; padding:6px 8px; }
-    .detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:8px; margin-top:10px; }
-    .detail-box { background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
-    textarea { width:100%; min-height:120px; font-family:ui-monospace,monospace; font-size:0.78rem; margin-top:8px; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, button {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 8px 11px; font: inherit;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #041016; border-color: var(--accent); }
+    button.ghost { background: transparent; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+    }
+    .kpi .l { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .kpi .v { font-size: 20px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .bar { height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .bar > i { display: block; height: 100%; background: var(--ok); width: 0%; transition: width .2s; }
+    .search-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 16px;
+    }
+    .search-row { display: grid; grid-template-columns: 1fr 110px 150px auto; gap: 8px; }
+    @media (max-width: 720px) { .search-row { grid-template-columns: 1fr 1fr; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: var(--surface-2); }
+    .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .panel-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .panel-h h2 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .item {
+      border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px;
+    }
+    .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .item-name { font-weight: 700; }
+    .item-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .macro-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 12px; font-variant-numeric: tabular-nums;
+    }
+    .macro-strip span { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; }
+    .tag { font-size: 11px; padding: 2px 6px; border-radius: 5px; background: #0f2936; color: var(--accent); margin-right: 6px; }
+    .tag.warn { background: #33240b; color: var(--warn); }
+    .empty { color: var(--muted); font-size: 13px; padding: 12px 0; }
+    .status { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <div class="app">
+    <div class="top">
       <div>
-        <h1>ShiftFuel API Food Search</h1>
-        <p class="sub" id="profile-sub">14:00–23:00 Whole-Foods Bulk (62 kg, 179 cm · No White Sugar / No Bread · 130–150g P)</p>
+        <h1>ShiftFuel</h1>
+        <div class="sub" id="mode-sub">Whole-Foods Bulk · 2600 kcal · 140g P · No white sugar / no bread</div>
       </div>
-      <div class="row">
-        <select id="profile-select">
-          <option value="1400">14:00–23:00 (Whole Foods · 2600 kcal)</option>
-          <option value="1500">15:00–00:00 (High-Carb / No Air Fryer · 2800 kcal)</option>
+      <div class="controls">
+        <select id="mode">
+          <option value="whole">14:00–23:00 Whole Foods</option>
+          <option value="carb">15:00–00:00 High Carb</option>
         </select>
-        <span class="muted" id="api-status">Ready</span>
+        <button class="ghost" id="export-csv">CSV</button>
+        <button class="ghost" id="clear-log">Reset</button>
       </div>
-    </header>
-
-    <div class="grid-4">
-      <div class="card"><div class="lbl">Calories</div><div class="val" id="t-kcal">0 / 2600</div><div class="bar-bg"><div class="bar-fill" id="b-kcal"></div></div></div>
-      <div class="card"><div class="lbl">Protein</div><div class="val" id="t-pro">0 / 140 g</div><div class="bar-bg"><div class="bar-fill" id="b-pro"></div></div></div>
-      <div class="card"><div class="lbl">Carbs</div><div class="val" id="t-carb">0 / 240 g</div><div class="bar-bg"><div class="bar-fill" id="b-carb"></div></div></div>
-      <div class="card"><div class="lbl">Fat</div><div class="val" id="t-fat">0 / 110 g</div><div class="bar-bg"><div class="bar-fill" id="b-fat"></div></div></div>
     </div>
 
-    <div class="card">
-      <div class="lbl" style="margin-bottom:6px;">Live API Food Search (OpenFoodFacts + USDA Fallback + Local Staples)</div>
-      <form class="search-bar" id="search-form">
-        <input id="search-input" type="text" placeholder="Search food e.g. sardines, tuna, couscous, pasta, peanuts, whey..." />
-        <select id="slot-select">
+    <div class="kpis">
+      <div class="kpi"><div class="l">Calories</div><div class="v" id="k-kcal">0 / 2600</div><div class="bar"><i id="b-kcal"></i></div></div>
+      <div class="kpi"><div class="l">Protein</div><div class="v" id="k-pro">0 / 140g</div><div class="bar"><i id="b-pro"></i></div></div>
+      <div class="kpi"><div class="l">Carbs</div><div class="v" id="k-carb">0 / 240g</div><div class="bar"><i id="b-carb"></i></div></div>
+      <div class="kpi"><div class="l">Fat</div><div class="v" id="k-fat">0 / 110g</div><div class="bar"><i id="b-fat"></i></div></div>
+    </div>
+
+    <div class="search-panel">
+      <form class="search-row" id="search-form">
+        <input id="q" type="text" placeholder="Search food (sardines, tuna, eggs, potato, couscous, pasta, whey...)" autocomplete="off" />
+        <input id="grams" type="number" min="10" max="2000" value="150" title="Grams" />
+        <select id="slot">
           <option value="Pre-Shift">Pre-Shift</option>
           <option value="Shift Fuel">Shift Fuel</option>
-          <option value="Post-Shift Anchor">Post-Shift Anchor</option>
-          <option value="Top-Off">Top-Off</option>
+          <option value="Post-Shift">Post-Shift</option>
         </select>
-        <input id="grams-input" type="number" min="10" max="2000" value="150" style="width:96px;" title="Serving grams" />
-        <button type="submit" class="active" id="search-btn">Search API</button>
+        <button class="primary" type="submit">Search</button>
       </form>
-      <div class="row" style="margin-top:8px;" id="quick-prompts">
-        <span class="muted">Quick prompts:</span>
-        <button type="button" data-q="sardines">sardines</button>
-        <button type="button" data-q="tuna">tuna</button>
-        <button type="button" data-q="couscous">couscous</button>
-        <button type="button" data-q="pasta">pasta</button>
-        <button type="button" data-q="peanuts">peanuts</button>
-        <button type="button" data-q="whey">whey</button>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-q="sardines">sardines</button>
+        <button type="button" class="chip" data-q="tuna">tuna</button>
+        <button type="button" class="chip" data-q="eggs">eggs</button>
+        <button type="button" class="chip" data-q="potato">potato</button>
+        <button type="button" class="chip" data-q="couscous">couscous</button>
+        <button type="button" class="chip" data-q="pasta">pasta</button>
+        <button type="button" class="chip" data-q="peanuts">peanuts</button>
+        <button type="button" class="chip" data-q="whey">whey</button>
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <strong>Search Results (Complete Nutrition Detail)</strong>
-          <span class="muted" id="result-meta">0 items</span>
-        </div>
-        <div id="search-results"><p class="muted">Type a food query and press Search API.</p></div>
+    <div class="cols">
+      <div class="panel">
+        <div class="panel-h"><h2>Results</h2><span class="status" id="status">Ready</span></div>
+        <div id="results"></div>
       </div>
-
-      <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <strong>Selected Day Meals</strong>
-          <div class="row">
-            <button type="button" id="export-btn">Export CSV</button>
-            <button type="button" id="clear-btn">Clear</button>
-          </div>
-        </div>
-        <div id="selected-list"></div>
-        <textarea id="json-box" aria-label="JSON backup"></textarea>
+      <div class="panel">
+        <div class="panel-h"><h2>Today's Log</h2><span class="status" id="count">0 items</span></div>
+        <div id="log"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const KEY = "shiftfuel_api_search_v2";
-    const PROFILES = {
-      "1400": { sub: "14:00–23:00 Whole-Foods Bulk (62 kg, 179 cm · No White Sugar / No Bread · 130–150g P)", kcal: 2600, pro: 140, carb: 240, fat: 110 },
-      "1500": { sub: "15:00–00:00 High-Carb Bulk (53 kg, 176 cm · No Air Fryer · Stovetop & Tuna Swaps)", kcal: 2800, pro: 120, carb: 360, fat: 95 }
-    };
-
-    const CATALOG = [
-      { code:"local-sardines", source:"Local Catalog", name:"Canned Sardines in Olive Oil (Drained)", brand:"Staple", serving:"100g", kcal100:208, pro100:24.6, carb100:0, fat100:11.5, fiber100:0, sodium100:505, sugar100:0, nova:"3", nutriscore:"B", ingredients:"Sardines, olive oil, salt" },
-      { code:"local-tuna", source:"Local Catalog", name:"Canned Tuna in Brine / Oil", brand:"Staple", serving:"100g", kcal100:165, pro100:26.0, carb100:0, fat100:6.2, fiber100:0, sodium100:420, sugar100:0, nova:"3", nutriscore:"A", ingredients:"Tuna, water/oil, salt" },
-      { code:"local-couscous", source:"Local Catalog", name:"Medium Couscous (Dry)", brand:"Semolina", serving:"100g", kcal100:376, pro100:12.8, carb100:77.4, fat100:0.6, fiber100:5.0, sodium100:10, sugar100:0.2, nova:"1", nutriscore:"A", ingredients:"Durum wheat semolina" },
-      { code:"local-pasta", source:"Local Catalog", name:"Durum Wheat Pasta (Dry)", brand:"Pantry", serving:"100g", kcal100:371, pro100:13.0, carb100:74.7, fat100:1.5, fiber100:3.2, sodium100:6, sugar100:2.7, nova:"1", nutriscore:"A", ingredients:"Durum wheat semolina, water" },
-      { code:"local-potato", source:"Local Catalog", name:"Potatoes with Skin (Boiled)", brand:"Whole Food", serving:"100g", kcal100:87, pro100:1.9, carb100:20.1, fat100:0.1, fiber100:1.8, sodium100:5, sugar100:0.9, nova:"1", nutriscore:"A", ingredients:"Potatoes" },
-      { code:"local-eggs", source:"Local Catalog", name:"Whole Eggs (Boiled)", brand:"Whole Food", serving:"100g", kcal100:155, pro100:12.6, carb100:1.1, fat100:10.6, fiber100:0, sodium100:124, sugar100:1.1, nova:"1", nutriscore:"A", ingredients:"Whole chicken eggs" },
-      { code:"local-peanuts", source:"Local Catalog", name:"Roasted Peanuts", brand:"Whole Food", serving:"100g", kcal100:585, pro100:24.3, carb100:16.1, fat100:49.7, fiber100:8.4, sodium100:18, sugar100:4.7, nova:"1", nutriscore:"B", ingredients:"Peanuts" },
-      { code:"local-whey", source:"Local Catalog", name:"Whey Protein Concentrate", brand:"Supplement", serving:"30g", kcal100:390, pro100:76.0, carb100:8.0, fat100:6.5, fiber100:1.0, sodium100:180, sugar100:5.0, nova:"4", nutriscore:"A", ingredients:"Whey protein concentrate, lecithin" }
+    const DB = [
+      { id:"sardines", name:"Sardines in Olive Oil (drained)", kcal:208, pro:24.6, carb:0, fat:11.5, fiber:0, sugar:0, na:505, src:"Verified" },
+      { id:"tuna", name:"Tuna Canned (in water/brine)", kcal:116, pro:25.5, carb:0, fat:0.8, fiber:0, sugar:0, na:320, src:"Verified" },
+      { id:"eggs", name:"Whole Eggs (boiled)", kcal:155, pro:12.6, carb:1.1, fat:10.6, fiber:0, sugar:1.1, na:124, src:"Verified" },
+      { id:"potato", name:"Potatoes w/ Skin (boiled)", kcal:87, pro:1.9, carb:20.1, fat:0.1, fiber:1.8, sugar:0.9, na:5, src:"Verified" },
+      { id:"couscous", name:"Couscous (dry)", kcal:376, pro:12.8, carb:77.4, fat:0.6, fiber:5.0, sugar:0.2, na:10, src:"Verified" },
+      { id:"pasta", name:"Durum Pasta (dry)", kcal:371, pro:13.0, carb:74.7, fat:1.5, fiber:3.2, sugar:2.7, na:6, src:"Verified" },
+      { id:"peanuts", name:"Roasted Peanuts", kcal:585, pro:24.3, carb:16.1, fat:49.7, fiber:8.4, sugar:4.7, na:18, src:"Verified" },
+      { id:"olive-oil", name:"Extra Virgin Olive Oil", kcal:884, pro:0, carb:0, fat:100, fiber:0, sugar:0, na:2, src:"Verified" },
+      { id:"oats", name:"Rolled Oats (dry)", kcal:389, pro:16.9, carb:66.3, fat:6.9, fiber:10.6, sugar:0.9, na:2, src:"Verified" },
+      { id:"chicken", name:"Chicken Breast (cooked)", kcal:165, pro:31.0, carb:0, fat:3.6, fiber:0, sugar:0, na:74, src:"Verified" },
+      { id:"beef", name:"Lean Ground Beef (cooked)", kcal:250, pro:26.0, carb:0, fat:15.0, fiber:0, sugar:0, na:75, src:"Verified" },
+      { id:"whey", name:"Whey Protein Concentrate", kcal:390, pro:76.0, carb:8.0, fat:6.5, fiber:1.0, sugar:5.0, na:180, src:"Verified" }
     ];
 
-    let state = { profile: "1400", items: [] };
-    try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw) state = { ...state, ...raw }; } catch (_) {}
-    let lastResults = [];
+    const MODES = {
+      whole: { sub:"Whole-Foods Bulk · 2600 kcal · 140g P · No white sugar / no bread", kcal:2600, pro:140, carb:240, fat:110 },
+      carb:  { sub:"High-Carb Bulk · 2800 kcal · 120g P · Stovetop & tuna swaps", kcal:2800, pro:120, carb:360, fat:95 }
+    };
 
-    function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
-      document.getElementById("json-box").value = JSON.stringify(state, null, 2);
-    }
+    const STORE_KEY = "shiftfuel_clean_v1";
+    let state = { mode: "whole", log: [] };
+    try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s) state = { ...state, ...s }; } catch {}
 
-    function setProfile(p) {
-      state.profile = PROFILES[p] ? p : "1400";
-      document.getElementById("profile-select").value = state.profile;
-      document.getElementById("profile-sub").textContent = PROFILES[state.profile].sub;
-      save(); renderSelected(); renderResults();
-    }
+    let currentResults = [...DB];
 
-    function fetchWithTimeout(url, ms = 6000) {
-      const ctrl = new AbortController();
-      const id = setTimeout(() => ctrl.abort(), ms);
-      return fetch(url, { signal: ctrl.signal, headers: { "Accept": "application/json" } }).finally(() => clearTimeout(id));
-    }
+    const $ = (id) => document.getElementById(id);
+    const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} };
 
-    async function searchOpenFoodFacts(q) {
-      // v2 search endpoint first, fallback to cgi/search.pl
-      const urls = [
-        `https://world.openfoodfacts.org/api/v2/search?search_terms=${encodeURIComponent(q)}&page_size=10&fields=code,product_name,brands,serving_size,nutriments,nova_group,nutriscore_grade,ingredients_text`,
-        `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=10`
-      ];
-      for (const u of urls) {
-        try {
-          const r = await fetchWithTimeout(u, 6000);
-          if (!r.ok) continue;
-          const d = await r.json();
-          const list = (d.products || []).filter(p => p && (p.product_name || p.product_name_en));
-          if (!list.length) continue;
-          return list.map(p => {
-            const n = p.nutriments || {};
-            const kcal = Number(n["energy-kcal_100g"] ?? (n.energy_100g ? n.energy_100g / 4.184 : 0)) || 0;
-            return {
-              code: String(p.code || Math.random().toString(36).slice(2, 8)),
-              source: "OpenFoodFacts",
-              name: String(p.product_name || p.product_name_en).trim(),
-              brand: String(p.brands || "Brand N/A").split(",")[0].trim(),
-              serving: String(p.serving_size || "100g"),
-              kcal100: kcal,
-              pro100: Number(n.proteins_100g ?? 0) || 0,
-              carb100: Number(n.carbohydrates_100g ?? 0) || 0,
-              fat100: Number(n.fat_100g ?? 0) || 0,
-              fiber100: Number(n.fiber_100g ?? 0) || 0,
-              sodium100: Number(n.sodium_100g ? n.sodium_100g * 1000 : 0) || 0,
-              sugar100: Number(n.sugars_100g ?? 0) || 0,
-              nova: String(p.nova_group || "N/A"),
-              nutriscore: String(p.nutriscore_grade || "N/A").toUpperCase(),
-              ingredients: String(p.ingredients_text || "Not listed by API").slice(0, 220)
-            };
-          });
-        } catch (_) {}
-      }
-      return [];
-    }
-
-    async function runSearch(queryText) {
-      const q = String(queryText ?? document.getElementById("search-input").value).trim();
-      const status = document.getElementById("api-status");
-      const btn = document.getElementById("search-btn");
-      if (!q) {
-        status.textContent = "Type a food name first";
-        return;
-      }
-      btn.disabled = true;
-      status.textContent = "Searching API...";
-      document.getElementById("search-results").innerHTML = `<p class="muted">Querying OpenFoodFacts for "${q}"...</p>`;
-
-      const apiItems = await searchOpenFoodFacts(q);
-      const ql = q.toLowerCase();
-      const localMatches = CATALOG.filter(x =>
-        x.name.toLowerCase().includes(ql) || x.ingredients.toLowerCase().includes(ql) || x.brand.toLowerCase().includes(ql)
-      );
-
-      if (apiItems.length) {
-        lastResults = apiItems;
-        status.textContent = `OpenFoodFacts: ${apiItems.length} results`;
-      } else if (localMatches.length) {
-        lastResults = localMatches;
-        status.textContent = `API unreachable/empty · Local catalog: ${localMatches.length}`;
-      } else {
-        lastResults = CATALOG.slice(0, 5);
-        status.textContent = "API unreachable/empty · Showing staples";
-      }
-
-      btn.disabled = false;
+    function searchFoods(query) {
+      const q = (query || "").trim().toLowerCase();
+      const local = q ? DB.filter(x => x.name.toLowerCase().includes(q) || x.id.includes(q)) : DB;
+      currentResults = local.length ? local : DB;
+      $("status").textContent = `${currentResults.length} local matches`;
       renderResults();
-    }
 
-    function checkFlags(item) {
-      const flags = [];
-      const hay = `${item.name} ${item.ingredients}`.toLowerCase();
-      if (state.profile === "1400") {
-        if (hay.includes("sugar") || item.sugar100 > 12) flags.push("Sugar check");
-        if (hay.includes("bread") || hay.includes("brioche")) flags.push("Bread rule");
-      }
-      return flags;
+      if (!q) return;
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 3500);
+      fetch(`https://world.openfoodfacts.org/api/v2/search?search_terms=${encodeURIComponent(q)}&page_size=6&fields=code,product_name,nutriments`, { signal: ctrl.signal })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          const remote = (d?.products || [])
+            .filter(p => p.product_name && p.nutriments)
+            .map((p, idx) => {
+              const n = p.nutriments;
+              return {
+                id: "off-" + (p.code || idx),
+                name: String(p.product_name).trim(),
+                kcal: +((n["energy-kcal_100g"] ?? (n.energy_100g ? n.energy_100g / 4.184 : 0)) || 0).toFixed(0),
+                pro: +(n.proteins_100g || 0).toFixed(1),
+                carb: +(n.carbohydrates_100g || 0).toFixed(1),
+                fat: +(n.fat_100g || 0).toFixed(1),
+                fiber: +(n.fiber_100g || 0).toFixed(1),
+                sugar: +(n.sugars_100g || 0).toFixed(1),
+                na: +((n.sodium_100g || 0) * 1000).toFixed(0),
+                src: "OpenFoodFacts"
+              };
+            });
+          if (remote.length) {
+            currentResults = [...local, ...remote];
+            $("status").textContent = `${local.length} local + ${remote.length} API`;
+            renderResults();
+          }
+        })
+        .catch(() => {});
     }
 
     function renderResults() {
-      const root = document.getElementById("search-results");
-      const grams = Math.max(10, Number(document.getElementById("grams-input").value) || 100);
-      const factor = grams / 100;
-      document.getElementById("result-meta").textContent = `${lastResults.length} items · ${grams}g`;
-      if (!lastResults.length) {
-        root.innerHTML = `<p class="muted">No results yet.</p>`;
-        return;
-      }
-      root.innerHTML = lastResults.map((item, i) => {
-        const flags = checkFlags(item);
+      const g = Math.max(10, Number($("grams").value) || 100);
+      const f = g / 100;
+      $("results").innerHTML = currentResults.map((x, i) => {
+        const warn = state.mode === "whole" && x.sugar > 12;
         return `
-          <div class="result-item">
-            <div class="result-head">
+          <div class="item">
+            <div class="item-top">
               <div>
-                <strong>${item.name}</strong>
-                <div class="muted">${item.brand} · ${item.source} · ref ${item.serving}</div>
+                <div class="item-name"><span class="tag">${x.src}</span>${warn ? '<span class="tag warn">Sugar</span>' : ''}${x.name}</div>
+                <div class="item-meta">Per 100g: ${x.kcal} kcal · Fiber ${x.fiber}g · Sugar ${x.sugar}g · Na ${x.na}mg</div>
               </div>
-              <button type="button" data-add="${i}">+ Add (${grams}g)</button>
+              <button type="button" data-add="${i}">+ ${g}g</button>
             </div>
-            <div style="margin-top:6px;">
-              <span class="badge">Nutri-Score ${item.nutriscore}</span>
-              <span class="badge">NOVA ${item.nova}</span>
-              ${flags.map(f => `<span class="badge warn">${f}</span>`).join("")}
+            <div class="macro-strip">
+              <span><b>${(x.kcal*f).toFixed(0)}</b> kcal</span>
+              <span><b>${(x.pro*f).toFixed(1)}g</b> P</span>
+              <span><b>${(x.carb*f).toFixed(1)}g</b> C</span>
+              <span><b>${(x.fat*f).toFixed(1)}g</b> F</span>
             </div>
-            <div class="macros">
-              <div><strong>${(item.kcal100*factor).toFixed(0)}</strong> kcal</div>
-              <div><strong>${(item.pro100*factor).toFixed(1)}g</strong> protein</div>
-              <div><strong>${(item.carb100*factor).toFixed(1)}g</strong> carbs</div>
-              <div><strong>${(item.fat100*factor).toFixed(1)}g</strong> fat</div>
-            </div>
-            <div class="detail-grid">
-              <div class="detail-box"><span class="muted">Fiber</span><br/><strong>${(item.fiber100*factor).toFixed(1)}g</strong></div>
-              <div class="detail-box"><span class="muted">Sugars</span><br/><strong>${(item.sugar100*factor).toFixed(1)}g</strong></div>
-              <div class="detail-box"><span class="muted">Sodium</span><br/><strong>${(item.sodium100*factor).toFixed(0)}mg</strong></div>
-              <div class="detail-box"><span class="muted">Code</span><br/><strong>${item.code}</strong></div>
-            </div>
-            <div class="muted" style="margin-top:6px;">Ingredients: ${item.ingredients}</div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
-    function renderSelected() {
-      const cfg = PROFILES[state.profile];
-      const root = document.getElementById("selected-list");
-      let kcal=0, pro=0, carb=0, fat=0;
-      for (const it of state.items) { kcal+=it.kcal; pro+=it.pro; carb+=it.carb; fat+=it.fat; }
-      document.getElementById("t-kcal").textContent = `${Math.round(kcal)} / ${cfg.kcal}`;
-      document.getElementById("t-pro").textContent = `${pro.toFixed(0)} / ${cfg.pro} g`;
-      document.getElementById("t-carb").textContent = `${carb.toFixed(0)} / ${cfg.carb} g`;
-      document.getElementById("t-fat").textContent = `${fat.toFixed(0)} / ${cfg.fat} g`;
-      document.getElementById("b-kcal").style.width = Math.min(100, kcal/cfg.kcal*100) + "%";
-      document.getElementById("b-pro").style.width = Math.min(100, pro/cfg.pro*100) + "%";
-      document.getElementById("b-carb").style.width = Math.min(100, carb/cfg.carb*100) + "%";
-      document.getElementById("b-fat").style.width = Math.min(100, fat/cfg.fat*100) + "%";
+    function renderLog() {
+      const m = MODES[state.mode] || MODES.whole;
+      $("mode").value = state.mode;
+      $("mode-sub").textContent = m.sub;
 
-      if (!state.items.length) {
-        root.innerHTML = `<p class="muted">No foods added yet.</p>`;
-        return;
-      }
-      root.innerHTML = state.items.map(it => `
-        <div class="selected-item">
-          <div class="result-head">
+      let kcal=0, pro=0, carb=0, fat=0;
+      for (const r of state.log) { kcal+=r.kcal; pro+=r.pro; carb+=r.carb; fat+=r.fat; }
+
+      const setKpi = (k, v, target, unit="") => {
+        $(`k-${k}`).textContent = `${Math.round(v)} / ${target}${unit}`;
+        $(`b-${k}`).style.width = Math.min(100, (v / target) * 100) + "%";
+      };
+      setKpi("kcal", kcal, m.kcal);
+      setKpi("pro", pro, m.pro, "g");
+      setKpi("carb", carb, m.carb, "g");
+      setKpi("fat", fat, m.fat, "g");
+
+      $("count").textContent = `${state.log.length} items`;
+      $("log").innerHTML = state.log.length ? state.log.map((r, i) => `
+        <div class="item">
+          <div class="item-top">
             <div>
-              <span class="badge">${it.slot}</span>
-              <strong>${it.name}</strong>
-              <div class="muted">${it.grams}g · ${it.kcal} kcal · ${it.pro}g P · ${it.carb}g C · ${it.fat}g F</div>
+              <div class="item-name"><span class="tag">${r.slot}</span>${r.name}</div>
+              <div class="item-meta">${r.grams}g · ${r.kcal} kcal · ${r.pro}g P · ${r.carb}g C · ${r.fat}g F</div>
             </div>
-            <button type="button" data-rm="${it.id}">Remove</button>
+            <button type="button" class="ghost" data-rm="${i}">×</button>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("") : `<div class="empty">No items logged yet.</div>`;
     }
 
-    document.getElementById("search-form").addEventListener("submit", (e) => { e.preventDefault(); runSearch(); });
-    document.getElementById("profile-select").addEventListener("change", (e) => setProfile(e.target.value));
-    document.getElementById("grams-input").addEventListener("input", renderResults);
-    document.getElementById("quick-prompts").addEventListener("click", (e) => {
+    $("search-form").addEventListener("submit", e => { e.preventDefault(); searchFoods($("q").value); });
+    $("grams").addEventListener("input", renderResults);
+    $("mode").addEventListener("change", e => { state.mode = e.target.value; save(); renderLog(); renderResults(); });
+    $("chips").addEventListener("click", e => {
       const q = e.target?.dataset?.q;
       if (!q) return;
-      document.getElementById("search-input").value = q;
-      runSearch(q);
+      $("q").value = q;
+      searchFoods(q);
     });
-    document.getElementById("search-results").addEventListener("click", (e) => {
-      const idx = e.target?.dataset?.add;
-      if (idx === undefined) return;
-      const item = lastResults[Number(idx)];
-      if (!item) return;
-      const grams = Math.max(10, Number(document.getElementById("grams-input").value) || 100);
-      const factor = grams / 100;
-      state.items.push({
-        id: String(Date.now()) + "-" + idx,
-        slot: document.getElementById("slot-select").value,
-        grams, name: item.name, brand: item.brand, code: item.code,
-        kcal: +(item.kcal100*factor).toFixed(0), pro: +(item.pro100*factor).toFixed(1),
-        carb: +(item.carb100*factor).toFixed(1), fat: +(item.fat100*factor).toFixed(1)
+    $("results").addEventListener("click", e => {
+      const i = e.target?.dataset?.add;
+      if (i === undefined) return;
+      const x = currentResults[Number(i)];
+      const g = Math.max(10, Number($("grams").value) || 100);
+      const f = g / 100;
+      state.log.unshift({
+        slot: $("slot").value, name: x.name, grams: g,
+        kcal: +(x.kcal*f).toFixed(0), pro: +(x.pro*f).toFixed(1),
+        carb: +(x.carb*f).toFixed(1), fat: +(x.fat*f).toFixed(1)
       });
-      save(); renderSelected();
+      save(); renderLog();
     });
-    document.getElementById("selected-list").addEventListener("click", (e) => {
-      const id = e.target?.dataset?.rm;
-      if (!id) return;
-      state.items = state.items.filter(x => x.id !== id);
-      save(); renderSelected();
+    $("log").addEventListener("click", e => {
+      const i = e.target?.dataset?.rm;
+      if (i === undefined) return;
+      state.log.splice(Number(i), 1);
+      save(); renderLog();
     });
-    document.getElementById("clear-btn").addEventListener("click", () => { state.items = []; save(); renderSelected(); });
-    document.getElementById("export-btn").addEventListener("click", () => {
-      const rows = [["Profile","Slot","Name","Grams","Kcal","Protein_g","Carbs_g","Fat_g","Code"]];
-      for (const it of state.items) rows.push([state.profile, it.slot, it.name, it.grams, it.kcal, it.pro, it.carb, it.fat, it.code]);
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("
-");
+    $("clear-log").addEventListener("click", () => { state.log = []; save(); renderLog(); });
+    $("export-csv").addEventListener("click", () => {
+      const rows = [["Slot","Name","Grams","Kcal","Protein","Carbs","Fat"]];
+      state.log.forEach(r => rows.push([r.slot, r.name, r.grams, r.kcal, r.pro, r.carb, r.fat]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8;" }));
-      a.download = `shiftfuel_${state.profile}_foods.csv`;
+      a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
+      a.download = "shiftfuel_log.csv";
       a.click();
     });
 
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-    setProfile(state.profile);
-    renderSelected();
-    save();
+    renderLog();
+    renderResults();
   </script>
 </body>
 </html>
